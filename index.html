@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<!--
+    ANSH CALC — Advanced Scientific Calculator
+    Created by: Ansh Pandey
+    Main HTML file: contains the page structure and user interface.
+    Styling is in style.css and calculator functionality is in script.js.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANSH CALC — Advanced Scientific Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="top">
+<div class="brand">
+<div class="logo">A</div>
+<div>
+<h1>ANSH CALC</h1>
+<small>ADVANCED SCIENTIFIC CALCULATOR</small>
+</div>
+</div>
+<div class="status">● SYSTEM READY</div>
+</header>
+<section class="hero">
+<div class="eyebrow">PRECISION • POWER • SIMPLICITY</div>
+<h2>Calculate beyond limits.</h2>
+<p>Your all-in-one workspace for scientific calculations, matrix algebra, statistical analysis and everyday unit conversions.</p>
+</section>
+<nav class="tabs">
+<button class="tab active" data-tab="calc">
+<span class="ico">⌗</span>
+<strong>Calculator</strong>
+<small>Scientific engine</small>
+</button>
+<button class="tab" data-tab="matrix">
+<span class="ico">▦</span>
+<strong>Matrix</strong>
+<small>Linear algebra</small>
+</button>
+<button class="tab" data-tab="stats">
+<span class="ico">▥</span>
+<strong>Statistics</strong>
+<small>Data insights</small>
+</button>
+<button class="tab" data-tab="convert">
+<span class="ico">⇄</span>
+<strong>Converter</strong>
+<small>Unit conversion</small>
+</button>
+</nav>
+<div class="layout">
+<main class="panel">
+<section id="calc" class="module">
+<div class="sectionhead">
+<div>
+<h3>Scientific Calculator</h3>
+<p>Type an expression or use the keypad. Trigonometry uses degrees.</p>
+</div>
+<span class="eyebrow">01 / CALC</span>
+</div>
+<div class="display">
+<div class="expression" id="expr">Ready</div>
+<div class="result" id="calcResult">0</div>
+</div>
+<div class="keygrid" id="keys">
+<button class="key fn" data-v="sin(">sin</button>
+<button class="key fn" data-v="cos(">cos</button>
+<button class="key fn" data-v="tan(">tan</button>
+<button class="key fn" data-v="log(">log</button>
+<button class="key fn" data-v="ln(">ln</button>
+<button class="key fn" data-v="sqrt(">√</button>
+<button class="key fn" data-v="^2">x²</button>
+<button class="key fn" data-v="^">xʸ</button>
+<button class="key fn" data-v="pi">π</button>
+<button class="key fn" data-v="e">e</button>
+<button class="key" data-v="7">7</button>
+<button class="key" data-v="8">8</button>
+<button class="key" data-v="9">9</button>
+<button class="key op" data-v="/">÷</button>
+<button class="key danger" data-action="del">DEL</button>
+<button class="key" data-v="4">4</button>
+<button class="key" data-v="5">5</button>
+<button class="key" data-v="6">6</button>
+<button class="key op" data-v="*">×</button>
+<button class="key danger" data-action="clear">AC</button>
+<button class="key" data-v="1">1</button>
+<button class="key" data-v="2">2</button>
+<button class="key" data-v="3">3</button>
+<button class="key op" data-v="-">−</button>
+<button class="key op" data-v="+">+</button>
+<button class="key" data-v="(">(</button>
+<button class="key" data-v="0">0</button>
+<button class="key" data-v=")">)</button>
+<button class="key" data-v=".">.</button>
+<button class="key eq" data-action="equals">=</button>
+<button class="key fn" data-v="asin(">sin⁻¹</button>
+<button class="key fn" data-v="acos(">cos⁻¹</button>
+<button class="key fn" data-v="atan(">tan⁻¹</button>
+<button class="key fn" data-v="abs(">abs</button>
+<button class="key fn" data-v="!">n!</button>
+</div>
+<p class="note">Also supports keyboard input. Example: sin(30) + sqrt(81) * 2</p>
+</section>
+<section id="matrix" class="module hidden">
+<div class="sectionhead">
+<div>
+<h3>Matrix Laboratory</h3>
+<p>Build matrices and perform common linear algebra operations.</p>
+</div>
+<span class="eyebrow">02 / MATRIX</span>
+</div>
+<div class="row">
+<div class="field">
+<label>MATRIX SIZE</label>
+<select id="msize">
+<option>2</option>
+<option selected>3</option>
+<option>4</option>
+<option>5</option>
+</select>
+</div>
+<div class="field">
+<label>OPERATION</label>
+<select id="mop">
+<option value="add">A + B</option>
+<option value="sub">A − B</option>
+<option value="mul">A × B</option>
+<option value="detA">Determinant of A</option>
+<option value="invA">Inverse of A</option>
+<option value="transA">Transpose of A</option>
+</select>
+</div>
+<button class="btn" id="buildMatrices">Update size</button>
+</div>
+<div class="matrix-wrap">
+<div class="matrix-card">
+<b>Matrix A</b>
+<div class="matrix" id="matA">
+</div>
+</div>
+<div class="matrix-card" id="matrixBCard">
+<b>Matrix B</b>
+<div class="matrix" id="matB">
+</div>
+</div>
+</div>
+<div class="matrix-actions">
+<button class="btn primary" id="runMatrix">Calculate</button>
+<button class="btn subtle" id="identity">Set A to identity</button>
+<button class="btn subtle" id="clearMatrices">Clear</button>
+</div>
+<div class="resultbox" id="matrixResult">Your result will appear here.</div>
+</section>
+<section id="stats" class="module hidden">
+<div class="sectionhead">
+<div>
+<h3>Statistical Analyzer</h3>
+<p>Enter a dataset separated by commas, spaces or new lines.</p>
+</div>
+<span class="eyebrow">03 / DATA</span>
+</div>
+<div class="field">
+<label>DATASET</label>
+<textarea id="dataset" rows="4" placeholder="Example: 12, 15, 18, 18, 20, 22, 25">
+</textarea>
+</div>
+<div class="row">
+<div class="field">
+<label>VARIANCE TYPE</label>
+<select id="varianceType">
+<option value="population">Population</option>
+<option value="sample">Sample</option>
+</select>
+</div>
+<button class="btn primary" id="analyze">Analyze dataset</button>
+<button class="btn subtle" id="sampleData">Load sample</button>
+</div>
+<div id="statsResult" class="resultbox">Statistics will appear here.</div>
+<div class="field">
+<label>LINEAR REGRESSION (OPTIONAL)</label>
+<textarea id="xydata" rows="2" placeholder="x,y pairs: 1,2; 2,4; 3,5">
+</textarea>
+</div>
+<button class="btn" id="regress">Calculate regression</button>
+<div id="regResult" class="resultbox">Enter x,y pairs to calculate a best-fit line.</div>
+</section>
+<section id="convert" class="module hidden">
+<div class="sectionhead">
+<div>
+<h3>Universal Converter</h3>
+<p>Convert common units instantly, with precision.</p>
+</div>
+<span class="eyebrow">04 / UNITS</span>
+</div>
+<div class="field">
+<label>CATEGORY</label>
+<select id="category">
+<option value="length">Length</option>
+<option value="mass">Mass / Weight</option>
+<option value="temperature">Temperature</option>
+<option value="area">Area</option>
+<option value="volume">Volume</option>
+<option value="speed">Speed</option>
+<option value="time">Time</option>
+<option value="data">Digital storage</option>
+</select>
+</div>
+<div class="row">
+<div class="field">
+<label>FROM</label>
+<select id="fromUnit">
+</select>
+</div>
+<div class="field">
+<label>TO</label>
+<select id="toUnit">
+</select>
+</div>
+</div>
+<div class="field">
+<label>VALUE</label>
+<input type="number" id="convertValue" value="1" step="any">
+</div>
+<div class="resultbox">
+<small style="color:var(--muted)">CONVERTED VALUE</small>
+<div class="result" id="convertResult" style="font-size:30px;text-align:left">—</div>
+</div>
+<button class="btn subtle" id="swapUnits" style="margin-top:12px">⇄ Swap units</button>
+</section>
+</main>
+<aside class="side">
+<div class="sidecard">
+<h4>Workspace overview</h4>
+<div class="quick">
+<span>Modules</span>
+<b>04 active</b>
+</div>
+<div class="quick">
+<span>Angle mode</span>
+<b>Degrees (DEG)</b>
+</div>
+<div class="quick">
+<span>Precision</span>
+<b>Up to 10 decimals</b>
+</div>
+<div class="quick">
+<span>Storage</span>
+<b>Local session</b>
+</div>
+<p class="note">Calculations run in your browser. Your data is not uploaded.</p>
+</div>
+<div class="sidecard">
+<div class="sectionhead">
+<div>
+<h4>Recent calculations</h4>
+<p>Current session</p>
+</div>
+<button class="btn subtle" id="clearHistory" style="padding:6px 9px">Clear</button>
+</div>
+<div class="history" id="history">
+<div class="note">Your calculations will appear here.</div>
+</div>
+</div>
+<div class="sidecard">
+<h4>Quick reference</h4>
+<div class="quick">
+<span>π (Pi)</span>
+<b>3.14159265…</b>
+</div>
+<div class="quick">
+<span>e (Euler)</span>
+<b>2.71828182…</b>
+</div>
+<div class="quick">
+<span>Trig mode</span>
+<b>Degrees</b>
+</div>
+<p class="note">Tip: Use parentheses to control the order of operations.</p>
+</div>
+</aside>
+</div>
+<div class="foot">ANSH CALC · CREATED BY ANSH PANDEY · © 2026</div>
+</div>
+<script src="script.js">
+</script>
+</body>
+</html>
